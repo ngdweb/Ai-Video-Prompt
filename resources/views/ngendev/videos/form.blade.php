@@ -16,7 +16,7 @@
         <p>Create a new Ngendev video record</p>
       @endif
     </div>
-    <a href="{{ route('ngendev.videos.index') }}" class="btn-back">
+    <a href="{{ route('ngendev.videos.index', $isEdit ? request()->only(['page', 'search', 'per_page', 'category_id']) : []) }}" class="btn-back">
       <i class="fas fa-arrow-left"></i> Back to Videos
     </a>
   </div>
@@ -33,6 +33,13 @@
           enctype="multipart/form-data">
       @csrf
       @if($isEdit) @method('PUT') @endif
+      @if($isEdit)
+        @foreach(['page', 'search', 'per_page', 'category_id'] as $qk)
+          @if(request($qk) !== null && request($qk) !== '')
+            <input type="hidden" name="{{ $qk }}" value="{{ request($qk) }}">
+          @endif
+        @endforeach
+      @endif
 
       <div class="row g-3">
 
@@ -157,7 +164,7 @@
             <i class="fas fa-plus me-2"></i> Add Video
           @endif
         </button>
-        <a href="{{ route('ngendev.videos.index') }}" class="btn-back" style="padding:11px 20px;">
+        <a href="{{ route('ngendev.videos.index', $isEdit ? request()->only(['page', 'search', 'per_page', 'category_id']) : []) }}" class="btn-back" style="padding:11px 20px;">
           Cancel
         </a>
       </div>

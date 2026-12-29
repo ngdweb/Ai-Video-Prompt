@@ -131,7 +131,7 @@ class NgendevVideoCategoryController extends Controller
             'type'           => $request->type,
         ]);
 
-        return redirect()->route('ngendev.categories.index')
+        return redirect()->route('ngendev.categories.index', request()->only(['page', 'search', 'per_page']))
                          ->with('success', 'Category updated successfully.');
     }
 
@@ -147,7 +147,7 @@ class NgendevVideoCategoryController extends Controller
             rmdir($dir);
         }
         $category->delete();
-        return redirect()->route('ngendev.categories.index')
+        return redirect()->route('ngendev.categories.index', request()->only(['page', 'search', 'per_page']))
                          ->with('success', 'Category deleted.');
     }
 

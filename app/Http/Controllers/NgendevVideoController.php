@@ -224,7 +224,7 @@ class NgendevVideoController extends Controller
             'video_path'      => $videoName,
         ]);
 
-        return redirect()->route('ngendev.videos.index')
+        return redirect()->route('ngendev.videos.index', request()->only(['page', 'search', 'per_page', 'category_id']))
                          ->with('success', 'Video updated successfully.');
     }
 
@@ -246,7 +246,7 @@ class NgendevVideoController extends Controller
 
         $video->delete();
 
-        return redirect()->route('ngendev.videos.index')
+        return redirect()->route('ngendev.videos.index', request()->only(['page', 'search', 'per_page', 'category_id']))
                          ->with('success', 'Video deleted.');
     }
 

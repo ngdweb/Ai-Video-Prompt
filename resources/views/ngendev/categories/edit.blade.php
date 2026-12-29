@@ -9,7 +9,7 @@
       <h3><i class="fas fa-edit me-2 text-primary"></i> Edit Category</h3>
       <p>Update "{{ $category->category_name }}"</p>
     </div>
-    <a href="{{ route('ngendev.categories.index') }}" class="btn-back">
+    <a href="{{ route('ngendev.categories.index', request()->only(['page', 'search', 'per_page'])) }}" class="btn-back">
       <i class="fas fa-arrow-left"></i> Back to Categories
     </a>
   </div>
@@ -23,6 +23,11 @@
   <div class="form-card">
     <form method="POST" action="{{ route('ngendev.categories.update', $category->id) }}" enctype="multipart/form-data">
       @csrf @method('PUT')
+      @foreach(['page', 'search', 'per_page'] as $qk)
+        @if(request($qk) !== null && request($qk) !== '')
+          <input type="hidden" name="{{ $qk }}" value="{{ request($qk) }}">
+        @endif
+      @endforeach
 
       <div class="mb-3">
         <label class="form-label">Category Name</label>

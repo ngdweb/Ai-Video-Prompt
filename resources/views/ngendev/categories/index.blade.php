@@ -97,12 +97,17 @@
           </td>
           <td>
             <div style="display:flex;gap:6px;">
-              <a href="{{ route('ngendev.categories.edit', $cat->id) }}" class="btn-edit" title="Edit">
+              <a href="{{ route('ngendev.categories.edit', array_merge(['category' => $cat->id], request()->only(['page', 'search', 'per_page']))) }}" class="btn-edit" title="Edit">
                 <i class="fas fa-pencil-alt"></i>
               </a>
               <form method="POST" action="{{ route('ngendev.categories.destroy', $cat->id) }}"
                     onsubmit="return confirm('Delete this category and all its videos?')">
                 @csrf @method('DELETE')
+                @foreach(['page', 'search', 'per_page'] as $qk)
+                  @if(request($qk) !== null && request($qk) !== '')
+                    <input type="hidden" name="{{ $qk }}" value="{{ request($qk) }}">
+                  @endif
+                @endforeach
                 <button type="submit" class="btn-delete" title="Delete">
                   <i class="fas fa-trash"></i>
                 </button>
